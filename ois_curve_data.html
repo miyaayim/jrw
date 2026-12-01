@@ -47,40 +47,25 @@ footer{margin-top:36px;font-size:12px;color:var(--mute)}
 <body>
 <div class="wrap">
 <h1 class="serif">J Rate Watch</h1>
-<p class="sub">OIS金利(スワップ金利)を日次で掲載し、現在のカーブと過去の推移を表示します</p>
+<p class="sub">OIS金利(スワップ金利)をの現在のカーブとデータ表を表示します(2026年11月30日時点)</p>
 
 <section>
-  <h2 class="serif">1. データを掲載する</h2>
-  <p class="lead" id="who">読み込み中です…</p>
-  <div class="card">
-    <div class="f">
-      <div><label for="file">CSVファイル(1列目: 期間、2列目: 金利%)</label><input id="file" type="file" accept=".csv,.txt"></div>
-      <div><label for="dt">基準日</label><input id="dt" type="date"></div>
-    </div>
-    <label for="paste">またはCSVを貼り付け</label>
-    <textarea id="paste" placeholder="1D,1.227&#10;1W,1.2275&#10;1M,1.32"></textarea>
-    <div class="f" style="margin-top:12px;margin-bottom:0"><button class="pri" id="go">掲載する</button></div>
-    <p id="msg" role="status"></p>
-  </div>
-</section>
-
-<section>
-  <h2 class="serif">2. 現在のOISカーブ</h2>
-  <p class="lead" id="curveLead">最新の掲載日のカーブです。前回掲載日との差も表示します。</p>
+  <h2 class="serif">1. 現在のOISカーブ</h2>
+  <p class="lead" id="curveLead">最新の日付のカーブです。</p>
   <div class="card" id="curveCard">
-    <div class="legend"><span style="--c:var(--mkt)" id="lg1">最新</span><span style="--c:var(--mute)" id="lg2">前回掲載日</span></div>
+    <div class="legend"><span style="--c:var(--mkt)" id="lg1">最新</span><span style="--c:var(--mute)" id="lg2">前回</span></div>
     <div class="cb"><svg id="curve" viewBox="0 0 760 300" role="img" aria-label="OISカーブ"></svg></div>
     <div class="tw" style="margin-top:12px"><table id="tbl"></table></div>
   </div>
 </section>
 
 <section>
-  <h2 class="serif">3. 過去の登録データ</h2>
-  <p class="lead">掲載した日付ごとのOIS金利(%)です。新しい日付ほど左に並びます。</p>
+  <h2 class="serif">2. OIS金利データ表</h2>
+  <p class="lead">OIS金利(%)の一覧です。新しい日付ほど左に並びます。</p>
   <div class="card"><div class="tw" style="max-height:560px"><table id="hist"></table></div></div>
 </section>
 
-<footer>出所:ご自身が掲載したOIS金利データです。金利の単位は%です。市場の利上げ織り込みと中立金利は、別ページ(J Rate Watch プロトタイプ)で確認してください。</footer>
+<footer>出所:2026年11月30日のOIS金利データ(アップロードされたCSV)です。金利の単位は%です。市場の利上げ織り込みと中立金利は、別ページ(J Rate Watch プロトタイプ)で確認してください。</footer>
 </div>
 
 <script>
@@ -100,10 +85,10 @@ function svgEl(s){return s;}
 /* ---- rendering ---- */
 function msg(t,c){var m=$("msg");m.textContent=t;m.className=c||"";}
 function renderCurve(){var A=all(),ds=dates(),svg=$("curve"),tb=$("tbl");
-  if(!ds.length){svg.innerHTML="";tb.textContent="";$("curveLead").textContent="掲載済みのデータはまだありません。上のフォームから掲載してください。";return;}
+  if(!ds.length){svg.innerHTML="";tb.textContent="";$("curveLead").textContent="データがありません。";return;}
   sel=ds[ds.length-1];var cur=A[sel],prev=ds.length>1?A[ds[ds.length-2]]:null;
-  $("curveLead").textContent="最新の掲載日は "+sel+" です。前回掲載日との差も表示します。";
-  $("lg1").textContent=sel+"(最新)";$("lg2").textContent=prev?ds[ds.length-2]+"(前回)":"前回掲載日なし";
+  $("curveLead").textContent="基準日は "+sel+" です。"+(prev?"前回との差も表示します。":"");
+  $("lg1").textContent=sel+"(最新)";$("lg2").textContent=prev?ds[ds.length-2]+"(前回)":"前回データなし";
   var L=tl(cur.rates),P=prev?tl(prev.rates):[];
   var vals=L.map(function(x){return x.r;}).concat(P.map(function(x){return x.r;}));
   var lo=Math.floor(Math.min.apply(null,vals)*4)/4-0.1,hi=Math.ceil(Math.max.apply(null,vals)*4)/4+0.1;
@@ -129,39 +114,10 @@ function renderHist(){var A=all(),ds=dates().reverse(),el=$("hist");el.textConte
   el.innerHTML=h;}
 function renderAll(){renderCurve();renderHist();}
 
-/* ---- posting ---- */
-function entryFromDoc(id,d){if(!d||!DRE.test(String(d.date))||typeof d.rates!=="object"||!d.rates)return null;var r={};for(var k in d.rates){if(tdays(k)!==null&&typeof d.rates[k]==="number"&&isFinite(d.rates[k]))r[k]=d.rates[k];}return Object.keys(r).length?{date:String(d.date),rates:r}:null;}
-async function post(){var txt=$("paste").value,d=$("dt").value;
-  var rates=parse(txt);
-  if(!rates){msg("金利を読み取れませんでした。「1D,1.227」のように、期間と金利を1行ずつ入力してください。","err");return;}
-  if(!DRE.test(d)){msg("基準日を入力してください。","err");return;}
-  var ent={date:d,rates:rates};
-  if(db&&canWrite){try{await db.collection("ois").doc(d).set(ent);sel=d;msg(d+" のデータを掲載しました("+Object.keys(rates).length+"点)。","ok");}catch(x){msg("掲載できませんでした。権限と通信を確認してください。","err");return;}}
-  else{LOCAL[d]=ent;sel=d;msg("閲覧権限のため、このブラウザ上の試算のみです。画面を閉じると消えます。","ok");}
-  renderAll();}
-function guessDate(name){var m=/(\d{2})(\d{2})(?=\.\w+$|$)/.exec(name.replace(/\.\w+$/,""));var y=new Date().getFullYear();
-  if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31)return y+"-"+m[1]+"-"+m[2];return "";}
-$("file").addEventListener("change",function(ev){var f=ev.target.files[0];if(!f)return;
-  var rd=new FileReader();rd.onload=function(){$("paste").value=String(rd.result);var g=guessDate(f.name);if(g)$("dt").value=g;
-    msg("ファイルを読み込みました。基準日を確認して「掲載する」を押してください。");};rd.readAsText(f);});
-$("go").addEventListener("click",post);
-
-/* ---- startup ---- */
-function setWho(){$("who").textContent=db?(canWrite?"編集権限があります。ここに掲載したデータは、ページを開いた全員に反映されます。":"閲覧のみです。掲載済みのデータを見られます。手元の試算は保存されません。"):"保存機能を利用できないため、このブラウザ上の試算のみ行えます。";}
-async function init(){
-  renderAll();
-  try{var u=await claude.use("user");canWrite=!!(u&&await u.canEdit());}catch(x){canWrite=false;}
-  try{db=await claude.use("db");}catch(x){db=null;}
-  if(!db)canWrite=false;
-  setWho();
-  if(!db){loaded=true;renderAll();return;}
-  var timer=setTimeout(function(){loaded=true;renderAll();},10000);
-  db.collection("ois").onSnapshot(function(snap){clearTimeout(timer);E={};
-    snap.docs.forEach(function(d){var e=entryFromDoc(d.id,d.data());if(e)E[e.date]=e;});
-    var ds=dates();if(!sel||!all()[sel])sel=ds.length?ds[ds.length-1]:null;loaded=true;renderAll();},
-    function(){clearTimeout(timer);setWho();renderAll();});
-}
-init();
+/* ---- data ---- */
+var DATA=[{"date": "2026-11-30", "rates": {"1D": 1.227, "1W": 1.2275, "2W": 1.2275, "3W": 1.24875, "1M": 1.32, "2M": 1.38315, "3M": 1.4125, "4M": 1.4425, "5M": 1.47838, "6M": 1.50534, "7M": 1.53237, "8M": 1.55932, "9M": 1.58229, "10M": 1.60287, "11M": 1.62082, "1Y": 1.63791, "15M": 1.6775, "18M": 1.71253, "2Y": 1.7725, "3Y": 1.875, "4Y": 1.97543, "5Y": 2.07627, "6Y": 2.17375, "7Y": 2.27335, "8Y": 2.37375, "9Y": 2.47335, "10Y": 2.56726, "11Y": 2.65646, "12Y": 2.73958, "15Y": 2.95114, "20Y": 3.20228, "25Y": 3.33957, "30Y": 3.40186, "35Y": 3.4175, "40Y": 3.41685}}];
+DATA.forEach(function(e){E[e.date]=e;});
+renderAll();
 })();
 </script>
 </body>
