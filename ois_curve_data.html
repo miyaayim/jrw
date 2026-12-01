@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J Rate Watch</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d5dde7;--band:#d6e0f0;--band2:#9db5dc;--mkt:#0b7a87;--warn:#b4570a;--ok:#1a7f4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1623;--card:#162133;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--ok:#6fd49b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1623;--card:#162133;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--ok:#6fd49b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:34px;margin:0}h2{font-size:21px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+section{margin-top:38px}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+input,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+textarea{width:100%;height:84px;font-size:13px}
+button{cursor:pointer}button.pri{background:var(--mkt);border-color:var(--mkt);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mkt);outline-offset:2px}
+.f{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+#msg{font-size:14px;margin:10px 0 0;min-height:1.4em}#msg.err{color:var(--warn)}#msg.ok{color:var(--ok)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font-size:14px}.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.cb{overflow-x:auto}svg{display:block;width:100%;min-width:560px;height:auto}svg text{fill:var(--mute);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.stat{border-top:2px solid var(--mkt);padding-top:8px}.stat b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat div{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:5px 8px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500;border-top:0}td{font-variant-numeric:tabular-nums}
+.tw{max-height:420px;overflow:auto}
+.up{color:var(--warn)}.dn{color:var(--mkt)}
+footer{margin-top:36px;font-size:12px;color:var(--mute)}
+@media (max-width:520px){h1{font-size:28px}}
+#hist td:first-child,#hist th:first-child{position:sticky;left:0;background:var(--card)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="serif">J Rate Watch</h1>
+<p class="sub">OIS金利(スワップ金利)を日次で掲載し、現在のカーブと過去の推移を表示します</p>
+
+<section>
+  <h2 class="serif">1. データを掲載する</h2>
+  <p class="lead" id="who">読み込み中です…</p>
+  <div class="card">
+    <div class="f">
+      <div><label for="file">CSVファイル(1列目: 期間、2列目: 金利%)</label><input id="file" type="file" accept=".csv,.txt"></div>
+      <div><label for="dt">基準日</label><input id="dt" type="date"></div>
+    </div>
+    <label for="paste">またはCSVを貼り付け</label>
+    <textarea id="paste" placeholder="1D,1.227&#10;1W,1.2275&#10;1M,1.32"></textarea>
+    <div class="f" style="margin-top:12px;margin-bottom:0"><button class="pri" id="go">掲載する</button></div>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="serif">2. 現在のOISカーブ</h2>
+  <p class="lead" id="curveLead">最新の掲載日のカーブです。前回掲載日との差も表示します。</p>
+  <div class="card" id="curveCard">
+    <div class="legend"><span style="--c:var(--mkt)" id="lg1">最新</span><span style="--c:var(--mute)" id="lg2">前回掲載日</span></div>
+    <div class="cb"><svg id="curve" viewBox="0 0 760 300" role="img" aria-label="OISカーブ"></svg></div>
+    <div class="tw" style="margin-top:12px"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="serif">3. 過去の登録データ</h2>
+  <p class="lead">掲載した日付ごとのOIS金利(%)です。新しい日付ほど左に並びます。</p>
+  <div class="card"><div class="tw" style="max-height:560px"><table id="hist"></table></div></div>
+</section>
+
+<footer>出所:ご自身が掲載したOIS金利データです。金利の単位は%です。市場の利上げ織り込みと中立金利は、別ページ(J Rate Watch プロトタイプ)で確認してください。</footer>
+</div>
+
+<script>
+(function(){
+var E={},LOCAL={},sel=null,db=null,canWrite=false,loaded=false;
+var $=function(i){return document.getElementById(i);};
+var TEN=/^(\d+)([DWMY])$/i,DRE=/^\d{4}-\d{2}-\d{2}$/;
+function tdays(t){var m=TEN.exec(t);if(!m)return null;var n=+m[1],u=m[2].toUpperCase();return u==="D"?n:u==="W"?7*n:u==="M"?Math.round(n*365/12):365*n;}
+function parse(txt){var r={},c=0;String(txt).replace(/^\uFEFF/,"").split(/\r?\n/).forEach(function(l){var p=l.split(/[,\t]/);if(p.length<2)return;var t=p[0].trim().toUpperCase(),v=parseFloat(p[1].replace("%","").trim());if(tdays(t)!==null&&isFinite(v)){r[t]=v;c++;}});return c?r:null;}
+function tl(r){return Object.keys(r).map(function(t){return{t:t,d:tdays(t),r:r[t]};}).sort(function(a,b){return a.d-b.d;});}
+function interp(L,d){if(d<=L[0].d)return L[0].r;for(var i=1;i<L.length;i++){if(d<=L[i].d){var a=L[i-1],b=L[i];return a.r+(b.r-a.r)*(d-a.d)/(b.d-a.d);}}return L[L.length-1].r;}
+function all(){var o={},k;for(k in LOCAL)o[k]=LOCAL[k];for(k in E)o[k]=E[k];return o;}
+function dates(){return Object.keys(all()).sort();}
+function fx(v,n){return v.toFixed(n==null?2:n);}
+function svgEl(s){return s;}
+
+/* ---- rendering ---- */
+function msg(t,c){var m=$("msg");m.textContent=t;m.className=c||"";}
+function renderCurve(){var A=all(),ds=dates(),svg=$("curve"),tb=$("tbl");
+  if(!ds.length){svg.innerHTML="";tb.textContent="";$("curveLead").textContent="掲載済みのデータはまだありません。上のフォームから掲載してください。";return;}
+  sel=ds[ds.length-1];var cur=A[sel],prev=ds.length>1?A[ds[ds.length-2]]:null;
+  $("curveLead").textContent="最新の掲載日は "+sel+" です。前回掲載日との差も表示します。";
+  $("lg1").textContent=sel+"(最新)";$("lg2").textContent=prev?ds[ds.length-2]+"(前回)":"前回掲載日なし";
+  var L=tl(cur.rates),P=prev?tl(prev.rates):[];
+  var vals=L.map(function(x){return x.r;}).concat(P.map(function(x){return x.r;}));
+  var lo=Math.floor(Math.min.apply(null,vals)*4)/4-0.1,hi=Math.ceil(Math.max.apply(null,vals)*4)/4+0.1;
+  var W=760,H=300,l=48,r=14,t=12,b=34,n=L.length;
+  function X(k){return l+(W-l-r)*(k+0.5)/n;}function Y(v){return t+(H-t-b)*(1-(v-lo)/(hi-lo));}
+  var s="";for(var v=Math.ceil(lo*2)/2;v<=hi;v+=0.5){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fx(v,1)+'%</text>';}
+  var idx={};L.forEach(function(x,k){idx[x.t]=k;});
+  if(P.length){var pp=P.filter(function(x){return idx[x.t]!==undefined;}).map(function(x){return X(idx[x.t])+","+Y(x.r);}).join(" ");s+='<polyline points="'+pp+'" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/>';}
+  s+='<polyline points="'+L.map(function(x,k){return X(k)+","+Y(x.r);}).join(" ")+'" fill="none" stroke="var(--mkt)" stroke-width="3"/>';
+  L.forEach(function(x,k){s+='<circle cx="'+X(k)+'" cy="'+Y(x.r)+'" r="3.5" fill="var(--mkt)"><title>'+x.t+" "+fx(x.r,3)+'%</title></circle>';
+    if(k%3===0||k===n-1)s+='<text x="'+X(k)+'" y="'+(H-12)+'" text-anchor="middle">'+x.t+'</text>';});
+  svg.innerHTML=s;
+  var pm={};P.forEach(function(x){pm[x.t]=x.r;});
+  var h="<tr><th>期間</th><th>金利(%)</th><th>前回比(bp)</th></tr>";
+  L.forEach(function(x){var d="";if(pm[x.t]!==undefined){var bp=(x.r-pm[x.t])*100;d='<span class="'+(bp>0.05?"up":bp<-0.05?"dn":"")+'">'+(bp>0?"+":"")+fx(bp,1)+"</span>";}
+    h+="<tr><td>"+x.t+"</td><td>"+fx(x.r,3)+"</td><td>"+d+"</td></tr>";});
+  tb.innerHTML=h;}
+function renderHist(){var A=all(),ds=dates().reverse(),el=$("hist");el.textContent="";if(!ds.length)return;
+  var T={};ds.forEach(function(d){for(var k in A[d].rates)T[k]=tdays(k);});
+  var rows=Object.keys(T).sort(function(a,b){return T[a]-T[b];});
+  var h="<tr><th>期間</th>"+ds.map(function(d){return"<th>"+d+"</th>";}).join("")+"</tr>";
+  rows.forEach(function(t){h+="<tr><td>"+t+"</td>"+ds.map(function(d){var v=A[d].rates[t];return"<td>"+(v===undefined?"—":fx(v,3))+"</td>";}).join("")+"</tr>";});
+  el.innerHTML=h;}
+function renderAll(){renderCurve();renderHist();}
+
+/* ---- posting ---- */
+function entryFromDoc(id,d){if(!d||!DRE.test(String(d.date))||typeof d.rates!=="object"||!d.rates)return null;var r={};for(var k in d.rates){if(tdays(k)!==null&&typeof d.rates[k]==="number"&&isFinite(d.rates[k]))r[k]=d.rates[k];}return Object.keys(r).length?{date:String(d.date),rates:r}:null;}
+async function post(){var txt=$("paste").value,d=$("dt").value;
+  var rates=parse(txt);
+  if(!rates){msg("金利を読み取れませんでした。「1D,1.227」のように、期間と金利を1行ずつ入力してください。","err");return;}
+  if(!DRE.test(d)){msg("基準日を入力してください。","err");return;}
+  var ent={date:d,rates:rates};
+  if(db&&canWrite){try{await db.collection("ois").doc(d).set(ent);sel=d;msg(d+" のデータを掲載しました("+Object.keys(rates).length+"点)。","ok");}catch(x){msg("掲載できませんでした。権限と通信を確認してください。","err");return;}}
+  else{LOCAL[d]=ent;sel=d;msg("閲覧権限のため、このブラウザ上の試算のみです。画面を閉じると消えます。","ok");}
+  renderAll();}
+function guessDate(name){var m=/(\d{2})(\d{2})(?=\.\w+$|$)/.exec(name.replace(/\.\w+$/,""));var y=new Date().getFullYear();
+  if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31)return y+"-"+m[1]+"-"+m[2];return "";}
+$("file").addEventListener("change",function(ev){var f=ev.target.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){$("paste").value=String(rd.result);var g=guessDate(f.name);if(g)$("dt").value=g;
+    msg("ファイルを読み込みました。基準日を確認して「掲載する」を押してください。");};rd.readAsText(f);});
+$("go").addEventListener("click",post);
+
+/* ---- startup ---- */
+function setWho(){$("who").textContent=db?(canWrite?"編集権限があります。ここに掲載したデータは、ページを開いた全員に反映されます。":"閲覧のみです。掲載済みのデータを見られます。手元の試算は保存されません。"):"保存機能を利用できないため、このブラウザ上の試算のみ行えます。";}
+async function init(){
+  renderAll();
+  try{var u=await claude.use("user");canWrite=!!(u&&await u.canEdit());}catch(x){canWrite=false;}
+  try{db=await claude.use("db");}catch(x){db=null;}
+  if(!db)canWrite=false;
+  setWho();
+  if(!db){loaded=true;renderAll();return;}
+  var timer=setTimeout(function(){loaded=true;renderAll();},10000);
+  db.collection("ois").onSnapshot(function(snap){clearTimeout(timer);E={};
+    snap.docs.forEach(function(d){var e=entryFromDoc(d.id,d.data());if(e)E[e.date]=e;});
+    var ds=dates();if(!sel||!all()[sel])sel=ds.length?ds[ds.length-1]:null;loaded=true;renderAll();},
+    function(){clearTimeout(timer);setWho();renderAll();});
+}
+init();
+})();
+</script>
+</body>
+</html>
