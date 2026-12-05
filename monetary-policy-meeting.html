@@ -35,6 +35,19 @@ td.na{color:var(--mute)}
 .tag.o{background:none;border:1px solid var(--mkt);color:var(--mkt)}
 footer{margin-top:34px;font-size:12px;color:var(--mute)}footer a{color:inherit;text-decoration:underline}
 @media (max-width:560px){h1{font-size:28px}.next{grid-template-columns:1fr}.cnt{text-align:left}}
+footer.site{margin:48px 0 0;padding:32px 20px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ft-bg);color:var(--ft-fg);font-size:13px}
+footer.site .fin{max-width:860px;margin:0 auto}
+footer.site .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+footer.site .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border:2px solid var(--btn-bg);border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-size:15px;font-weight:600;text-decoration:none;text-align:center}
+footer.site .btn:hover{background:var(--btn-hv);border-color:var(--btn-hv)}
+footer.site .btn[aria-current="page"]{background:transparent;color:var(--ft-fg);border-color:var(--ft-line)}
+footer.site .btn:focus-visible{outline:3px solid var(--ft-fg);outline-offset:2px}
+footer.site .src{padding:18px 0 0;border-top:1px solid var(--ft-line);color:var(--ft-mute);line-height:1.8}
+footer.site .src a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+@media (max-width:560px){footer.site .btn{width:100%}}
+:root{--ft-bg:#14213d;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#2f4166;--btn-bg:#ffffff;--btn-fg:#14213d;--btn-hv:#d6e8ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6}}
+:root[data-theme="dark"]{--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6}
 </style>
 </head>
 <body>
@@ -58,8 +71,13 @@ footer{margin-top:34px;font-size:12px;color:var(--mute)}footer a{color:inherit;t
 <h2 class="serif">2027年</h2>
 <div class="card"><div class="tw"><table id="t2027"></table></div></div>
 
-<footer>出所:日本銀行ウェブサイト「金融政策決定会合」の開催日程(ご提供のスクリーンショットをもとに転記)。日程は変更されることがあるため、最新の情報は<a href="https://www.boj.or.jp/mopo/mpmsche_minu/index.htm" target="_blank" rel="noopener noreferrer">日本銀行のウェブサイト</a>で確認してください。2027年12月の会合の議事要旨の公表日は「未定」です。「次回」の判定は、日本時間の今日の日付をもとに、ページを開いたときに計算しています。</footer>
 </div>
+<footer class="site">
+  <div class="fin">
+    <nav class="btns" aria-label="関連ページ"><a class="btn" href="https://jrw.jratewatch.workers.dev/ois_curve_data">OIS金利</a><a class="btn" href="https://jrw.jratewatch.workers.dev/policy-comitee-members">日本銀行 政策委員会メンバー</a><a class="btn" href="https://jrw.jratewatch.workers.dev/monetary-policy-meeting" aria-current="page">日本銀行 金融政策決定会合</a></nav>
+    <div class="src">出所:日本銀行ウェブサイト「金融政策決定会合」の開催日程(ご提供のスクリーンショットをもとに転記)。日程は変更されることがあるため、最新の情報は<a href="https://www.boj.or.jp/mopo/mpmsche_minu/index.htm" target="_blank" rel="noopener noreferrer">日本銀行のウェブサイト</a>で確認してください。2027年12月の会合の議事要旨の公表日は「未定」です。「次回」の判定は、日本時間の今日の日付をもとに、ページを開いたときに計算しています。</div>
+  </div>
+</footer>
 <script>
 (function(){
 var D={"2026": [{"m": ["2026-01-22", "2026-01-23"], "r": "2026-01-23", "o": "2026-02-02", "s": "2026-03-25", "c": "2026-01-23"}, {"m": ["2026-03-18", "2026-03-19"], "r": null, "o": "2026-03-30", "s": "2026-05-07", "c": "2026-03-19"}, {"m": ["2026-04-27", "2026-04-28"], "r": "2026-04-28", "o": "2026-05-12", "s": "2026-06-19", "c": "2026-04-28"}, {"m": ["2026-06-15", "2026-06-16"], "r": null, "o": "2026-06-24", "s": "2026-08-05", "c": "2026-06-16"}, {"m": ["2026-07-30", "2026-07-31"], "r": "2026-07-31", "o": "2026-08-10", "s": "2026-09-28", "c": "2026-07-31"}, {"m": ["2026-09-17", "2026-09-18"], "r": null, "o": "2026-10-01", "s": "2026-11-05", "c": "2026-09-18"}, {"m": ["2026-10-29", "2026-10-30"], "r": "2026-10-30", "o": "2026-11-10", "s": "2026-12-23", "c": "2026-10-30"}, {"m": ["2026-12-17", "2026-12-18"], "r": null, "o": "2026-12-28", "s": "2027-01-27", "c": "2026-12-18"}], "2027": [{"m": ["2027-01-21", "2027-01-22"], "r": "2027-01-22", "o": "2027-02-01", "s": "2027-03-24", "c": "2027-01-22"}, {"m": ["2027-03-17", "2027-03-18"], "r": null, "o": "2027-03-29", "s": "2027-05-07", "c": "2027-03-18"}, {"m": ["2027-04-27", "2027-04-28"], "r": "2027-04-28", "o": "2027-05-12", "s": "2027-06-16", "c": "2027-04-28"}, {"m": ["2027-06-10", "2027-06-11"], "r": null, "o": "2027-06-21", "s": "2027-07-27", "c": "2027-06-11"}, {"m": ["2027-07-21", "2027-07-22"], "r": "2027-07-22", "o": "2027-07-30", "s": "2027-09-28", "c": "2027-07-22"}, {"m": ["2027-09-21", "2027-09-22"], "r": null, "o": "2027-10-01", "s": "2027-11-04", "c": "2027-09-22"}, {"m": ["2027-10-28", "2027-10-29"], "r": "2027-10-29", "o": "2027-11-09", "s": "2027-12-22", "c": "2027-10-29"}, {"m": ["2027-12-16", "2027-12-17"], "r": null, "o": "2027-12-27", "s": null, "c": "2027-12-17"}]};

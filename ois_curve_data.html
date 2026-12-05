@@ -42,6 +42,19 @@ th{color:var(--mute);font-weight:500;border-top:0}td{font-variant-numeric:tabula
 footer{margin-top:36px;font-size:12px;color:var(--mute)}footer a{color:inherit;text-decoration:underline}
 @media (max-width:520px){h1{font-size:28px}}
 #hist td:first-child,#hist th:first-child{position:sticky;left:0;background:var(--card)}
+footer.site{margin:48px 0 0;padding:32px 20px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ft-bg);color:var(--ft-fg);font-size:13px}
+footer.site .fin{max-width:860px;margin:0 auto}
+footer.site .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+footer.site .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border:2px solid var(--btn-bg);border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-size:15px;font-weight:600;text-decoration:none;text-align:center}
+footer.site .btn:hover{background:var(--btn-hv);border-color:var(--btn-hv)}
+footer.site .btn[aria-current="page"]{background:transparent;color:var(--ft-fg);border-color:var(--ft-line)}
+footer.site .btn:focus-visible{outline:3px solid var(--ft-fg);outline-offset:2px}
+footer.site .src{padding:18px 0 0;border-top:1px solid var(--ft-line);color:var(--ft-mute);line-height:1.8}
+footer.site .src a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+@media (max-width:560px){footer.site .btn{width:100%}}
+:root{--ft-bg:#14213d;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#2f4166;--btn-bg:#ffffff;--btn-fg:#14213d;--btn-hv:#d6e8ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6}}
+:root[data-theme="dark"]{--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6}
 </style>
 </head>
 <body>
@@ -78,8 +91,13 @@ footer{margin-top:36px;font-size:12px;color:var(--mute)}footer a{color:inherit;t
   </div>
 </section>
 
-<footer>出所:OIS金利（スワップ金利）とOISカーブ・日本, <a href="https://stock-marketdata.com/jpy-ois-overnight-index-swap" target="_blank" rel="noopener noreferrer">https://stock-marketdata.com/jpy-ois-overnight-index-swap</a> , © 株式マーケットデータ<br>※11/27の11年〜40年は未記録のためNDとしています。金利の単位は%です。市場の利上げ織り込みと中立金利は、別ページ(J Rate Watch プロトタイプ <a href="https://jrw.jratewatch.workers.dev/" target="_blank" rel="noopener noreferrer">https://jrw.jratewatch.workers.dev/</a> )で確認してください。</footer>
 </div>
+<footer class="site">
+  <div class="fin">
+    <nav class="btns" aria-label="関連ページ"><a class="btn" href="https://jrw.jratewatch.workers.dev/ois_curve_data" aria-current="page">OIS金利</a><a class="btn" href="https://jrw.jratewatch.workers.dev/policy-comitee-members">日本銀行 政策委員会メンバー</a><a class="btn" href="https://jrw.jratewatch.workers.dev/monetary-policy-meeting">日本銀行 金融政策決定会合</a></nav>
+    <div class="src">出所:OIS金利（スワップ金利）とOISカーブ・日本, <a href="https://stock-marketdata.com/jpy-ois-overnight-index-swap" target="_blank" rel="noopener noreferrer">https://stock-marketdata.com/jpy-ois-overnight-index-swap</a> , © 株式マーケットデータ<br>※11/27の11年〜40年は未記録のためNDとしています。金利の単位は%です。市場の利上げ織り込みと中立金利は、別ページ(J Rate Watch プロトタイプ <a href="https://jrw.jratewatch.workers.dev/" target="_blank" rel="noopener noreferrer">https://jrw.jratewatch.workers.dev/</a> )で確認してください。</div>
+  </div>
+</footer>
 
 <script>
 (function(){
