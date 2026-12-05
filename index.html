@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>J Rate Watch</title>
 <style>
-:root{--bg:#f3f6f8;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d5dde7;--band:#d6e0f0;--band2:#9db5dc;--mkt:#0b7a87;--warn:#b4570a;--hawk:#c0392b;--hawkbg:#fde8e6;
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d5dde7;--band:#d6e0f0;--band2:#9db5dc;--mkt:#0b7a87;--warn:#b4570a;--hawk:#c0392b;--hawkbg:#fde8e6;--ft-bg:#14213d;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#2f4166;--btn-bg:#ffffff;--btn-fg:#14213d;--btn-hv:#d6e8ec;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1623;--card:#16213300;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--hawk:#ff8a78;--hawkbg:#3a2220;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1623;--card:#162133;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--hawk:#ff8a78;--hawkbg:#3a2220;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1623;--card:#16213300;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--hawk:#ff8a78;--hawkbg:#3a2220;--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1623;--card:#162133;--ink:#e6edf7;--mute:#93a3ba;--line:#2a3951;--band:#1d2c47;--band2:#34507f;--mkt:#4fc7d6;--warn:#f0a35e;--hawk:#ff8a78;--hawkbg:#3a2220;--ft-bg:#1d2c47;--ft-fg:#e6edf7;--ft-mute:#a9b7cb;--ft-line:#34507f;--btn-bg:#4fc7d6;--btn-fg:#0e1623;--btn-hv:#7ddbe6;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#162133}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -81,6 +81,15 @@ footer{margin-top:40px;font-size:12px;color:var(--mute)}
 .vt .dots{display:flex;gap:8px;margin-top:14px}.dots i{width:22px;height:22px;border-radius:50%;background:var(--yes)}
 .vt footer{margin-top:30px;font-size:12px;color:var(--mute)}
 @media (max-width:620px){.vt .cols{grid-template-columns:1fr}.vt .rows{grid-template-columns:1fr}}
+footer.site{margin:48px 0 0;padding:32px 20px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ft-bg);color:var(--ft-fg);font-size:13px}
+footer.site .fin{max-width:860px;margin:0 auto}
+footer.site .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+footer.site .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-size:15px;font-weight:600;text-decoration:none;text-align:center}
+footer.site .btn:hover{background:var(--btn-hv)}
+footer.site .btn:focus-visible{outline:3px solid var(--ft-fg);outline-offset:2px}
+footer.site .notes{margin:0;padding:18px 0 0;list-style:none;border-top:1px solid var(--ft-line);color:var(--ft-mute);line-height:1.8}
+footer.site .notes a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+@media (max-width:560px){footer.site .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -183,16 +192,26 @@ footer{margin-top:40px;font-size:12px;color:var(--mute)}
   <div class="dots" id="dots" role="img" aria-label="9名全員が賛成"></div>
   <p style="margin:12px 0 0;font-size:14px;color:var(--mute)">2027年1月から、年間の売却ペースを3,300億円程度から8,600億円程度(簿価ベース)へ引き上げます。</p>
   </div>
-  <p style="margin:10px 0 0;font-size:12px;color:var(--mute)">出所:日本銀行「当面の金融政策運営について」(2026年10月30日)の投票結果と出席委員。議長の植田総裁を含む9名全員が投票しています。</p>
+  <p style="margin:10px 0 0;font-size:12px;color:var(--mute)">出所:日本銀行「当面の金融政策運営について」(2026年10月30日)の投票結果と出席委員、およびマネックス証券の報道記事(反対委員と提案内容)。議長の植田総裁を含む9名全員が投票しています。</p>
 </section>
-
-<footer>
-  *1.OIS金利データ(2026/11/27)、日本銀行の公表資料、民間機関のレポートをもとにしたAIによる試算です。<br>
-  *2.利上げ確率は±10〜15ポイント程度の誤差を含みます。<br>*3.本サイトの内容は、投資助言ではありません。<br>
-  *3.市場の金利織り込み状況・OISカーブ https://jrw.jratewatch.workers.dev/ois_curve_data<br>
-  *4.日本銀行政策委員会委員、総裁・副総裁、審議員 https://jrw.jratewatch.workers.dev/policy-comitee-members
-</footer>
 </div>
+<footer class="site">
+  <div class="fin">
+    <nav class="btns" aria-label="関連ページ">
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/ois_curve_data">OIS金利</a>
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/policy-comitee-members">日本銀行 政策委員会メンバー</a>
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/monetary-policy-meeting">日本銀行 金融政策決定会合</a>
+    </nav>
+    <ul class="notes">
+      <li>*1.OIS金利データ(2026/11/27)、日本銀行の公表資料、民間機関のレポートをもとにしたAIによる試算です。</li>
+      <li>*2.利上げ確率は±10〜15ポイント程度の誤差を含みます。</li>
+      <li>*3.本サイトの内容は、投資助言ではありません。</li>
+      <li>*4.市場の金利織り込み状況・OISカーブ <a href="https://jrw.jratewatch.workers.dev/ois_curve_data">https://jrw.jratewatch.workers.dev/ois_curve_data</a></li>
+      <li>*5.日本銀行政策委員会委員、総裁・副総裁、審議員 <a href="https://jrw.jratewatch.workers.dev/policy-comitee-members">https://jrw.jratewatch.workers.dev/policy-comitee-members</a></li>
+    </ul>
+  </div>
+</footer>
+
 
 <script>
 (function(){
@@ -206,7 +225,7 @@ h+='<div class="b2" style="left:'+pos(1.5)+';width:calc('+pos(2.0)+' - '+pos(1.5
 [0.5,1.0,1.5,2.0,2.5,3.0].forEach(function(t){h+='<div class="tick" style="left:'+pos(t)+'">'+t.toFixed(1)+'%</div>';});
 h+='<div class="mk p" style="left:'+pos(1.25)+'">現在 1.25%<i></i></div>';
 h+='<div class="mk c" style="left:'+pos(1.75)+';top:-2px">中心 1.75%<i></i></div>';
-h+='<div class="mk m" style="left:'+pos(1.78)+';top:18px;margin-left:55px">1年先の織り込み 1.78%</div>';
+h+='<div class="mk m" style="left:'+pos(1.78)+';top:18px;margin-left:46px">1年先の織り込み 1.78%</div>';
 g.innerHTML=h;
 
 // chart
