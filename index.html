@@ -83,13 +83,15 @@ footer{margin-top:40px;font-size:12px;color:var(--mute)}
 @media (max-width:620px){.vt .cols{grid-template-columns:1fr}.vt .rows{grid-template-columns:1fr}}
 footer.site{margin:48px 0 0;padding:32px 20px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ft-bg);color:var(--ft-fg);font-size:13px}
 footer.site .fin{max-width:860px;margin:0 auto}
-footer.site .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
-footer.site .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-size:15px;font-weight:600;text-decoration:none;text-align:center}
-footer.site .btn:hover{background:var(--btn-hv)}
+footer.site .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
+footer.site .btn{display:flex;align-items:center;justify-content:center;min-height:68px;padding:8px 12px;line-height:1.5;border:2px solid var(--btn-bg);border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-size:15px;font-weight:600;text-decoration:none;text-align:center}
+footer.site .btn:hover{background:var(--btn-hv);border-color:var(--btn-hv)}
+footer.site .btn[aria-current="page"]{background:transparent;color:var(--ft-fg);border-color:var(--ft-line)}
 footer.site .btn:focus-visible{outline:3px solid var(--ft-fg);outline-offset:2px}
 footer.site .notes{margin:0;padding:18px 0 0;list-style:none;border-top:1px solid var(--ft-line);color:var(--ft-mute);line-height:1.8}
 footer.site .notes a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
-@media (max-width:560px){footer.site .btn{width:100%}}
+@media (max-width:760px){footer.site .btns{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){footer.site .btns{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -198,14 +200,17 @@ footer.site .notes a{color:inherit;text-decoration:underline;overflow-wrap:anywh
 <footer class="site">
   <div class="fin">
     <nav class="btns" aria-label="関連ページ">
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/" aria-current="page">TOP</a>
       <a class="btn" href="https://jrw.jratewatch.workers.dev/ois_curve_data">OIS金利</a>
-      <a class="btn" href="https://jrw.jratewatch.workers.dev/policy-comitee-members">日本銀行 政策委員会メンバー</a>
-      <a class="btn" href="https://jrw.jratewatch.workers.dev/monetary-policy-meeting">日本銀行 金融政策決定会合</a>
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/policy-comitee-members">日本銀行<br>政策委員会メンバー</a>
+      <a class="btn" href="https://jrw.jratewatch.workers.dev/monetary-policy-meeting">日本銀行<br>金融政策決定会合</a>
     </nav>
     <ul class="notes">
       <li>*1.OIS金利データ(2026/11/27)、日本銀行の公表資料、民間機関のレポートをもとにしたAIによる試算です。</li>
       <li>*2.利上げ確率は±10〜15ポイント程度の誤差を含みます。</li>
       <li>*3.本サイトの内容は、投資助言ではありません。</li>
+      <li>*4.市場の金利織り込み状況・OISカーブ <a href="https://jrw.jratewatch.workers.dev/ois_curve_data">https://jrw.jratewatch.workers.dev/ois_curve_data</a></li>
+      <li>*5.日本銀行政策委員会委員、総裁・副総裁、審議員 <a href="https://jrw.jratewatch.workers.dev/policy-comitee-members">https://jrw.jratewatch.workers.dev/policy-comitee-members</a></li>
     </ul>
   </div>
 </footer>
@@ -223,7 +228,7 @@ h+='<div class="b2" style="left:'+pos(1.5)+';width:calc('+pos(2.0)+' - '+pos(1.5
 [0.5,1.0,1.5,2.0,2.5,3.0].forEach(function(t){h+='<div class="tick" style="left:'+pos(t)+'">'+t.toFixed(1)+'%</div>';});
 h+='<div class="mk p" style="left:'+pos(1.25)+'">現在 1.25%<i></i></div>';
 h+='<div class="mk c" style="left:'+pos(1.75)+';top:-2px">中心 1.75%<i></i></div>';
-h+='<div class="mk m" style="left:'+pos(1.78)+';top:18px;margin-left:55px">1年先の織り込み 1.78%</div>';
+h+='<div class="mk m" style="left:'+pos(1.78)+';top:18px;margin-left:50px">1年先の織り込み 1.78%</div>';
 g.innerHTML=h;
 
 // chart
